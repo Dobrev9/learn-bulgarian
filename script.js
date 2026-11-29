@@ -4487,76 +4487,119 @@ const MK_A1={"cats":["Salutations, politesse, expressions essentielles","Présen
   pick(start, false);
 })();
 
-/* ================= CONTES & LÉGENDES + CONTE DU JOUR ================= */
-/* Source : « Contes et Légendes de Bulgarie » (Bajdaev, A.) */
+/* ================= CONTES & LÉGENDES + CONTE DU JOUR + HISTOIRE ================= */
+/* Source des contes : « Contes et Légendes de Bulgarie » (Bajdaev, A.) */
 (function(){
-  const secList=document.getElementById('sec-contes'), secDay=document.getElementById('ct-pane-day');
-  const paneList=document.getElementById('ct-pane-list'), tabs=document.getElementById('ct-frh');
-  if(!secList||!secDay) return;
+  const secList=document.getElementById('sec-contes');
+  const secDay=document.getElementById('ct-pane-day');
+  const secHistory=document.getElementById('ct-pane-histoire');
+  const paneList=document.getElementById('ct-pane-list');
+  const tabs=document.getElementById('ct-frh');
+  if(!secList||!secDay||!secHistory||!paneList||!tabs) return;
+
   const SOURCE='Contes et Légendes de Bulgarie (Bajdaev, A.)';
   const CATS=['Contes de fées','Contes de la vie réelle','Contes sur les animaux','Cycle de Pierre le Rusé'];
   const navList=document.querySelector('#nav button[data-target="contes"]');
-  let tales=null, readyList=false, readyDay=false, curList=-1, curDay=-1;
+  let tales=null, readyList=false, readyDay=false, readyHistory=false;
+  let curList=-1, curDay=-1, curHistory=0, tab=0;
 
   function load(){
     if(tales) return true;
-    try{ tales=JSON.parse(document.getElementById('contes-data').textContent); tales.forEach(t=>{ t.w=t.p.join(' ').split(/\s+/).length; }); return true; }
-    catch(e){ return false; }
+    try{
+      tales=JSON.parse(document.getElementById('contes-data').textContent);
+      tales.forEach(t=>{ t.w=t.p.join(' ').split(/\s+/).length; });
+      return true;
+    }catch(e){ return false; }
   }
   const minutes=t=>Math.max(1,Math.round(t.w/200));
   const behavior=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-  const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  const el=(tag,cls,txt)=>{
+    const e=document.createElement(tag);
+    if(cls) e.className=cls;
+    if(txt!=null) e.textContent=txt;
+    return e;
+  };
 
-  /* Rendu d'un conte dans une carte (même présentation que « Chapitre du jour ») */
+  /* Même rendu de carte pour les contes et les récits historiques. */
   function renderTale(card,i){
     const t=tales[i];
     card.textContent='';
     const head=el('div','cdj-head');
-    head.append(el('span','cdj-testament',t.c), el('p','cdj-book','Conte '+(i+1)+' sur '+tales.length+' · env. '+minutes(t)+' min de lecture'), el('h3','cdj-chap ct-title',t.t));
+    head.append(
+      el('span','cdj-testament',t.c),
+      el('p','cdj-book','Conte '+(i+1)+' sur '+tales.length+' · env. '+minutes(t)+' min de lecture'),
+      el('h3','cdj-chap ct-title',t.t)
+    );
     card.appendChild(head);
     const box=el('div','cdj-text');
     t.p.forEach(par=>box.appendChild(el('p',null,par)));
     card.appendChild(box);
-    const cr=el('p','ct-credit'); cr.append('Source : ',el('em',null,SOURCE)); card.appendChild(cr);
-  }
-  function setNav(sec,pfx,i){
-    const prev=sec.querySelector('.'+pfx+'prev'), next=sec.querySelector('.'+pfx+'next');
-    prev.disabled=i<=0; prev.querySelector('small').textContent=i>0?tales[i-1].t:'';
-    next.disabled=i>=tales.length-1; next.querySelector('small').textContent=i<tales.length-1?tales[i+1].t:'';
+    const cr=el('p','ct-credit');
+    cr.append('Source : ',el('em',null,SOURCE));
+    card.appendChild(cr);
   }
 
-  /* ---------- Taille du texte (commune aux deux rubriques) ---------- */
-  const KEY='ct-fs'; let fs=1.1;
-  try{ const s=parseFloat(localStorage.getItem(KEY)); if(s>=0.9&&s<=1.7) fs=s; }catch(e){}
-  const applyFs=()=>{ [secList].forEach(s=>s.style.setProperty('--cdj-fs',fs.toFixed(2)+'rem')); try{ localStorage.setItem(KEY,fs); }catch(e){} };
+  function setTaleNav(sec,prefix,index){
+    const prev=sec.querySelector('.'+prefix+'prev');
+    const next=sec.querySelector('.'+prefix+'next');
+    if(!prev||!next) return;
+    prev.disabled=index<=0;
+    next.disabled=index>=tales.length-1;
+    const prevSmall=prev.querySelector('small');
+    const nextSmall=next.querySelector('small');
+    if(prevSmall) prevSmall.textContent=index>0?tales[index-1].t:'';
+    if(nextSmall) nextSmall.textContent=index<tales.length-1?tales[index+1].t:'';
+  }
+
+  /* Taille du texte partagée par les trois panneaux. */
+  const KEY='ct-fs';
+  let fs=1.1;
+  try{
+    const saved=parseFloat(localStorage.getItem(KEY));
+    if(saved>=0.9&&saved<=1.7) fs=saved;
+  }catch(e){}
+  const applyFs=()=>{
+    [secList,secDay,secHistory].forEach(s=>s.style.setProperty('--cdj-fs',fs.toFixed(2)+'rem'));
+    try{ localStorage.setItem(KEY,fs); }catch(e){}
+  };
   applyFs();
-  document.querySelectorAll('.ct-fs-down').forEach(b=>b.addEventListener('click',()=>{ fs=Math.max(0.9,fs-0.1); applyFs(); }));
-  document.querySelectorAll('.ct-fs-up').forEach(b=>b.addEventListener('click',()=>{ fs=Math.min(1.7,fs+0.1); applyFs(); }));
+  document.querySelectorAll('#sec-contes .ct-fs-down').forEach(b=>b.addEventListener('click',()=>{
+    fs=Math.max(0.9,fs-0.1); applyFs();
+  }));
+  document.querySelectorAll('#sec-contes .ct-fs-up').forEach(b=>b.addEventListener('click',()=>{
+    fs=Math.min(1.7,fs+0.1); applyFs();
+  }));
 
-  /* ================= Rubrique « Contes & Légendes » ================= */
-  const listView=document.getElementById('ct-list-view'), reader=document.getElementById('ct-reader'), listHost=document.getElementById('ct-list'), cardL=document.getElementById('ct-card');
+  /* ---------------- Liste « Contes & Légendes » ---------------- */
+  const listView=document.getElementById('ct-list-view');
+  const reader=document.getElementById('ct-reader');
+  const listHost=document.getElementById('ct-list');
+  const cardL=document.getElementById('ct-card');
 
   function buildList(){
     listHost.textContent='';
-    const cats=CATS.filter(c=>tales.some(t=>t.c===c)).concat(tales.map(t=>t.c).filter((c,k,a)=>CATS.indexOf(c)<0&&a.indexOf(c)===k));
-    const total=el('p','ct-total',tales.length+' contes et légendes répertoriés');
-    listHost.appendChild(total);
+    const cats=CATS.filter(c=>tales.some(t=>t.c===c))
+      .concat(tales.map(t=>t.c).filter((c,k,a)=>CATS.indexOf(c)<0&&a.indexOf(c)===k));
+    listHost.appendChild(el('p','ct-total',tales.length+' contes et légendes répertoriés'));
     cats.forEach(cat=>{
       const group=tales.map((t,i)=>({t:t,i:i})).filter(x=>x.t.c===cat);
-      const h=el('h3','ct-cat'); h.append(cat,el('span','ct-count',group.length+(group.length>1?' contes':' conte')));
+      const h=el('h3','ct-cat');
+      h.append(cat,el('span','ct-count',group.length+(group.length>1?' contes':' conte')));
       listHost.appendChild(h);
       const ul=el('ul','ct-items');
       group.forEach(x=>{
         const li=document.createElement('li');
-        const b=el('button','ct-item'); b.type='button'; b.dataset.i=x.i;
-        b.append(el('span','ct-num',String(x.i+1)), el('span','ct-name',x.t.t), el('span','ct-min',minutes(x.t)+' min'));
+        const b=el('button','ct-item');
+        b.type='button'; b.dataset.i=x.i;
+        b.append(el('span','ct-num',String(x.i+1)),el('span','ct-name',x.t.t),el('span','ct-min',minutes(x.t)+' min'));
         li.appendChild(b); ul.appendChild(li);
       });
       listHost.appendChild(ul);
     });
   }
   function openTale(i,scroll){
-    curList=i; renderTale(cardL,i); setNav(secList,'ct-',i);
+    if(!tales||i<0||i>=tales.length) return;
+    curList=i; renderTale(cardL,i); setTaleNav(paneList,'ct-',i);
     listView.hidden=true; reader.hidden=false;
     if(scroll) secList.scrollIntoView({behavior:behavior(),block:'start'});
   }
@@ -4566,65 +4609,214 @@ const MK_A1={"cats":["Salutations, politesse, expressions essentielles","Présen
     if(b){ b.scrollIntoView({behavior:behavior(),block:'center'}); try{ b.focus({preventScroll:true}); }catch(e){} }
     else secList.scrollIntoView({behavior:behavior(),block:'start'});
   }
-  function initList(){ if(readyList) return; if(!load()){ listHost.textContent='Impossible de charger les contes.'; return; } readyList=true; buildList(); }
-
-  listHost.addEventListener('click',e=>{ const b=e.target.closest('.ct-item'); if(b) openTale(+b.dataset.i,true); });
+  function initList(){
+    if(readyList) return;
+    if(!load()){ listHost.textContent='Impossible de charger les contes.'; return; }
+    readyList=true; buildList();
+  }
+  listHost.addEventListener('click',e=>{
+    const b=e.target.closest('.ct-item');
+    if(b) openTale(+b.dataset.i,true);
+  });
   document.getElementById('ct-back-top').addEventListener('click',backToList);
-  secList.querySelector('.ct-tolist').addEventListener('click',backToList);
-  secList.querySelector('.ct-prev').addEventListener('click',()=>{ if(curList>0) openTale(curList-1,true); });
-  secList.querySelector('.ct-next').addEventListener('click',()=>{ if(curList<tales.length-1) openTale(curList+1,true); });
-  if(navList) navList.addEventListener('click',()=>{ initList(); });
+  paneList.querySelector('.ct-tolist').addEventListener('click',backToList);
+  paneList.querySelector('.ct-prev').addEventListener('click',()=>{ if(curList>0) openTale(curList-1,true); });
+  paneList.querySelector('.ct-next').addEventListener('click',()=>{ if(tales&&curList<tales.length-1) openTale(curList+1,true); });
+  if(navList) navList.addEventListener('click',initList);
   if(secList.classList.contains('active')) initList();
 
-  /* ================= Rubrique « Conte du jour » ================= */
-  const cardD=document.getElementById('ctj-card'), sel=document.getElementById('ctj-sel');
-
+  /* ---------------- « Conte du jour » ---------------- */
+  const cardD=document.getElementById('ctj-card');
+  const selD=document.getElementById('ctj-sel');
   function showDay(i,scroll){
-    curDay=i; renderTale(cardD,i); sel.value=i; setNav(secDay,'ctj-',i);
+    if(!tales||i<0||i>=tales.length) return;
+    curDay=i; renderTale(cardD,i); selD.value=String(i); setTaleNav(secDay,'ctj-',i);
     if(scroll) cardD.scrollIntoView({behavior:behavior(),block:'start'});
   }
   function randomDay(scroll){
-    let i; do{ i=Math.floor(Math.random()*tales.length); }while(tales.length>1&&i===curDay);
+    let i;
+    do{ i=Math.floor(Math.random()*tales.length); }while(tales.length>1&&i===curDay);
     showDay(i,scroll);
   }
   function todayIndex(){
-    const d=new Date(); const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+    const d=new Date();
+    const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
     return day%tales.length;
   }
   function initDay(){
     if(readyDay) return;
-    if(!load()){ cardD.innerHTML='<div class="cdj-loading">Impossible de charger les contes.</div>'; return; }
+    if(!load()){
+      cardD.innerHTML='<div class="cdj-loading">Impossible de charger les contes.</div>';
+      return;
+    }
     readyDay=true;
     const cats=CATS.concat(tales.map(t=>t.c).filter((c,k,a)=>CATS.indexOf(c)<0&&a.indexOf(c)===k));
     cats.forEach(cat=>{
       const og=document.createElement('optgroup'); og.label=cat;
-      tales.forEach((t,i)=>{ if(t.c===cat){ const op=document.createElement('option'); op.value=i; op.textContent=t.t; og.appendChild(op); } });
-      if(og.children.length) sel.appendChild(og);
+      tales.forEach((t,i)=>{
+        if(t.c===cat){
+          const op=document.createElement('option');
+          op.value=i; op.textContent=t.t; og.appendChild(op);
+        }
+      });
+      if(og.children.length) selD.appendChild(og);
     });
     showDay(todayIndex(),false);
   }
-  sel.addEventListener('change',()=>{ if(readyDay) showDay(+sel.value,true); });
+  selD.addEventListener('change',()=>{ if(readyDay) showDay(+selD.value,true); });
   secDay.querySelector('.ctj-prev').addEventListener('click',()=>{ if(readyDay&&curDay>0) showDay(curDay-1,true); });
   secDay.querySelector('.ctj-next').addEventListener('click',()=>{ if(readyDay&&curDay<tales.length-1) showDay(curDay+1,true); });
   secDay.querySelector('.ctj-rand').addEventListener('click',()=>{ if(readyDay) randomDay(true); });
-  /* Onglets internes : liste / conte du jour */
-  let tab=0;
-  function setTab(k){
-    tab=k;
-    paneList.hidden=k!==0; secDay.hidden=k!==1;
-    tabs.querySelectorAll('.fh').forEach((b,j)=>{ b.classList.toggle('on',j===k); b.setAttribute('aria-pressed',j===k); });
-    if(k===0) initList(); else initDay();
-  }
-  tabs.addEventListener('click',e=>{ const b=e.target.closest('.fh'); if(b) setTab(+b.dataset.p); });
 
-  /* Flèches du clavier */
+  /* ---------------- « Histoire médiévale » ---------------- */
+  const histoireData = [
+  {
+    id: "hist-001",
+    t: "1. Le « Charles Martel » bulgare : Khan Tervel",
+    c: "717–718 • Siège de Constantinople",
+    p: [
+      "<b>L'équivalent d'Occident :</b> Charles Martel arrêtant l'invasion omeyyade entre Tours et Poitiers en 732.",
+      "<b>La figure bulgare :</b> Khan Tervel (Terbel).",
+      "<b>L'épopée :</b> En 717-718, Constantinople est assiégée par une immense armée arabe dirigée par le prince omeyyade Maslama. Khan Tervel franchit la Propontide et vient au secours des chrétiens assiégés. Lors d'un choc frontal, les troupes bulgares de Tervel taillent en pièces l'armée arabe, tuant environ 22 000 Sarrasins et forçant les envahisseurs à lever définitivement le siège. Constantinople et la chrétienté célébrèrent Tervel comme leur libérateur."
+    ]
+  },
+  {
+    id: "hist-002",
+    t: "2. Le « Louis VI le Gros » bulgare : Khan Krum",
+    c: "802–815 • La coupe en crâne doré",
+    p: [
+      "<b>L'équivalent d'Occident :</b> Louis VI le Gros, souverain de poigne imposant son autorité aux seigneurs féodaux indisciplinés.",
+      "<b>La figure bulgare :</b> Khan Krum (802–815).",
+      "<b>L'épopée :</b> Violent et impitoyable, Krum brisa l'oligarchie des boyards indisciplinés et dota le pays de lois sévères. En 811, l'empereur byzantin Nicéphore Ier envahit la Bulgarie et pille le palais de Krum. Krum piège l'armée byzantine dans les défilés du Balkan, écrase l'armée impériale et tue Nicéphore. Il fait trancher la tête de l'empereur et dorer son crâne pour en faire une coupe à vin lors des banquets."
+    ]
+  },
+  {
+    id: "hist-003",
+    t: "3. Le « Philippe Auguste » bulgare : Tsar Siméon le Grand",
+    c: "893–927 • L'Âge d'Or Bulgare",
+    p: [
+      "<b>L'équivalent d'Occident :</b> Philippe Auguste, roi bâtisseur et diplomate qui porta la France capétienne à son apogée.",
+      "<b>La figure bulgare :</b> Tsar Siméon Ier le Grand (893–927).",
+      "<b>L'épopée :</b> Élevé à Byzance et formé à l'école de la Magnaure, Siméon lisait Démosthène et Aristote dans le texte. Sous son règne, la Bulgarie connaît son « Siècle d'or ». Il étend son empire de la mer Noire à l'Adriatique, écrase les armées byzantines à Anchialo (917) et se proclame « Empereur des Bulgares et des Byzantins »."
+    ]
+  },
+  {
+    id: "hist-004",
+    t: "4. Le « Saint Louis » bulgare : Tsar Boris Ier",
+    c: "852–889 • Le roi moine",
+    p: [
+      "<b>L'équivalent d'Occident :</b> Saint Louis (Louis IX), monarque pieux, législateur et saint patron de la nation.",
+      "<b>La figure bulgare :</b> Kniaz / Tsar Boris Ier (852–889).",
+      "<b>L'épopée :</b> Boris Ier convertit la Bulgarie au christianisme en 865 et accueille les disciples de saint Cyrille et saint Méthode. Après son abdication pour le monastère, son fils aîné tente de rétablir le paganisme : Boris sort de sa cellule, fait crever les yeux de son fils, installe son cadet Siméon sur le trône et retourne prier. Il est vénéré comme saint souverain."
+    ]
+  },
+  {
+    id: "hist-005",
+    t: "5. La Croisade des Albigeois bulgare : Le Bogomilisme",
+    c: "1211 • Concile du roi Boril",
+    p: [
+      "<b>L'équivalent d'Occident :</b> Le catharisme dans le Languedoc et la croisade des Albigeois.",
+      "<b>Le parallèle bulgare :</b> Le Bogomilisme et le concile de Tarnovo (1211).",
+      "<b>L'épopée :</b> Née au Xe siècle en Bulgarie, la doctrine bogomile opposait le Dieu du bien au Dieu du mal. Elle s'est diffusée en Europe jusqu'à donner naissance au catharisme (les cathares étant appelés « Bougres », c'est-à-dire Bulgares). En 1211, le roi Boril réunit un grand concile à Veliko Tarnovo pour condamner et traquer les Bogomiles."
+    ]
+  },
+  {
+    id: "hist-006",
+    t: "6. La Guerre de Cent Ans & Croisades : Bataille d'Andrinople",
+    c: "1205 • Les Chevaliers Croisés",
+    p: [
+      "<b>Les rivaux charismatiques :</b> L'Empire Byzantin (comme les Anglais pour la France) et les Croisés d'Occident.",
+      "<b>Les capitaines de guerre :</b> Les frères Asen, Peter et le Tsar Kaloyan (équivalents de Bertrand Du Guesclin ou Tancrède).",
+      "<b>L'épopée :</b> À la bataille d'Andrinople (1205), le Tsar Kaloyan piège la chevalerie franque de la IVe Croisade. L'armée croisée est anéantie et l'Empereur Latin Baudouin Ier de Flandre est capturé ; son crâne finira lui aussi enchâssé en coupe d'or."
+    ]
+  }
+];
+
+  const cardH=document.getElementById('hist-card');
+  const selH=document.getElementById('hist-sel');
+  function renderHistory(index,scroll){
+    if(index<0||index>=histoireData.length) return;
+    curHistory=index;
+    const item=histoireData[index];
+    cardH.textContent='';
+    const head=el('div','cdj-head');
+    head.append(
+      el('span','cdj-testament',item.c),
+      el('p','cdj-book','Récit historique '+(index+1)+' sur '+histoireData.length),
+      el('h3','cdj-chap ct-title',item.t)
+    );
+    cardH.appendChild(head);
+    const body=el('div','cdj-text');
+    item.p.forEach(par=>{
+      const p=document.createElement('p');
+      /* Les paragraphes contiennent uniquement le balisage éditorial <b> fourni dans les données. */
+      p.innerHTML=par;
+      body.appendChild(p);
+    });
+    cardH.appendChild(body);
+    if(scroll) cardH.scrollIntoView({behavior:behavior(),block:'start'});
+    selH.value=String(index);
+    const prev=secHistory.querySelector('.hist-prev');
+    const next=secHistory.querySelector('.hist-next');
+    prev.disabled=index<=0;
+    next.disabled=index>=histoireData.length-1;
+    const ps=prev.querySelector('small'), ns=next.querySelector('small');
+    if(ps) ps.textContent=index>0?histoireData[index-1].t:'';
+    if(ns) ns.textContent=index<histoireData.length-1?histoireData[index+1].t:'';
+  }
+  function initHistory(){
+    if(readyHistory) return;
+    readyHistory=true;
+    selH.innerHTML='';
+    histoireData.forEach((item,index)=>{
+      const option=document.createElement('option');
+      option.value=index; option.textContent=item.t;
+      selH.appendChild(option);
+    });
+    renderHistory(0,false);
+  }
+  selH.addEventListener('change',()=>{ if(readyHistory) renderHistory(+selH.value,true); });
+  secHistory.querySelector('.hist-prev').addEventListener('click',()=>{ if(readyHistory&&curHistory>0) renderHistory(curHistory-1,true); });
+  secHistory.querySelector('.hist-next').addEventListener('click',()=>{ if(readyHistory&&curHistory<histoireData.length-1) renderHistory(curHistory+1,true); });
+  secHistory.querySelector('.hist-rand').addEventListener('click',()=>{
+    if(!readyHistory) return;
+    let index;
+    do{ index=Math.floor(Math.random()*histoireData.length); }
+    while(histoireData.length>1&&index===curHistory);
+    renderHistory(index,true);
+  });
+
+  /* ---------------- Onglets : les trois panneaux ---------------- */
+  function setTab(index){
+    if(index<0||index>2) return;
+    tab=index;
+    paneList.hidden=index!==0;
+    secDay.hidden=index!==1;
+    secHistory.hidden=index!==2;
+    tabs.querySelectorAll('.fh').forEach((button,i)=>{
+      button.classList.toggle('on',i===index);
+      button.setAttribute('aria-pressed',i===index?'true':'false');
+    });
+    if(index===0) initList();
+    else if(index===1) initDay();
+    else initHistory();
+  }
+  tabs.addEventListener('click',e=>{
+    const button=e.target.closest('.fh');
+    if(button&&tabs.contains(button)) setTab(Number(button.dataset.p));
+  });
+
+  /* Navigation clavier dans le panneau actif. */
   document.addEventListener('keydown',e=>{
-    if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))) return;
+    if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName||'')) return;
     if(!secList.classList.contains('active')) return;
     if(tab===1&&readyDay){
       if(e.key==='ArrowLeft'&&curDay>0) showDay(curDay-1,true);
       if(e.key==='ArrowRight'&&curDay<tales.length-1) showDay(curDay+1,true);
-    } else if(tab===0&&readyList&&!reader.hidden){
+    }else if(tab===2&&readyHistory){
+      if(e.key==='ArrowLeft'&&curHistory>0) renderHistory(curHistory-1,true);
+      if(e.key==='ArrowRight'&&curHistory<histoireData.length-1) renderHistory(curHistory+1,true);
+    }else if(tab===0&&readyList&&!reader.hidden){
       if(e.key==='ArrowLeft'&&curList>0) openTale(curList-1,true);
       if(e.key==='ArrowRight'&&curList<tales.length-1) openTale(curList+1,true);
       if(e.key==='Escape') backToList();

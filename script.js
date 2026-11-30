@@ -3799,10 +3799,7 @@ document.getElementById("reset-all").addEventListener("click", ()=>{
     renaissance: { label:" Renaissance : villes-musées",       color:"#8B5E3C" },
     sofia:       { label:" Sofia (autres sites)",              color:"#6B4C9A" },
     xxe:         { label:" XXe siècle et mémoire nationale",   color:"#4a4a4a" },
-    monasteries: { label:" Autres monastères de Bulgarie",     color:"#2F7A6B" },
-    macedonia:   { label:" Macédoine du Nord",                color:"#D4452B" },
-    mkmonast:    { label:" Monastères de Macédoine du Nord",   color:"#E08A1E" },
-    mkfort:      { label:" Forteresses de Macédoine du Nord",  color:"#7A1F2B" }
+    monasteries: { label:" Autres monastères de Bulgarie",     color:"#2F7A6B" }
   };
 
   const MONUMENTS = [
@@ -3901,34 +3898,7 @@ document.getElementById("reset-all").addEventListener("click", ()=>{
     { n:"Monastère de Lopushna", bg:"Лопушански манастир „Свети Иван Предтеча”", cat:"monasteries", lat:43.2830, lng:22.9670, d:"Dans les monts Berkovska, au nord-ouest du pays." },
     { n:"Monastère de Cherepish", bg:"Черепишки манастир", cat:"monasteries", lat:43.1700, lng:23.6200, d:"Dans les gorges de l'Iskar, près de Mezdra." },
     { n:"Monastère des Sept-Trônes", bg:"Манастир „Седемте престола”", cat:"monasteries", lat:43.0500, lng:23.5500, d:"Non loin de Cherepish, dans les gorges de l'Iskar." },
-
-    // Macédoine du Nord
-    { n:"Ohrid", bg:"Охрид", cat:"macedonia", lat:41.1231, lng:20.8016, d:"Ville historique au bord du lac d'Ohrid, avec de nombreuses églises, fresques et vestiges. La région d'Ohrid est inscrite au patrimoine mondial de l'UNESCO depuis 1979 pour ses valeurs naturelles, puis étendue aux valeurs culturelles en 1980." },
-    { n:"Skopje", bg:"Скопје", cat:"macedonia", lat:41.9981, lng:21.4254, d:"Capitale et principal centre urbain du pays. À voir : le vieux bazar, la forteresse de Kale, le pont de pierre et la montagne Vodno." },
-    { n:"Bitola", bg:"Битола", cat:"macedonia", lat:41.0297, lng:21.3347, d:"Ville du sud-ouest connue pour la rue Širok Sokak et le site antique d'Heraclea Lyncestis." },
-    { n:"Matka", bg:"Кањон Матка", cat:"macedonia", lat:41.9533, lng:21.2967, d:"Canyon spectaculaire près de Skopje, apprécié pour ses falaises, ses grottes, ses sentiers et le lac artificiel créé par le barrage." },
-    { n:"Mavrovo", bg:"Маврово", cat:"macedonia", lat:41.6867, lng:20.7494, d:"Parc national de montagne, connu pour ses paysages, ses forêts, son lac et ses activités de plein air." },
-    { n:"Kruševo", bg:"Крушево", cat:"macedonia", lat:41.3697, lng:21.2483, d:"Ville de montagne associée à l'insurrection d'Ilinden de 1903 et à la République de Kruševo, épisode important de la mémoire nationale." },
-    { n:"Kokino", bg:"Кокино", cat:"macedonia", lat:42.2667, lng:21.9833, d:"Site archéo-astronomique préhistorique situé au nord-est du pays et inscrit sur la liste indicative de l'UNESCO." },
-    { n:"Galičnik", bg:"Галичник", cat:"macedonia", lat:41.5972, lng:20.6592, d:"Village de montagne des Mijaks, réputé pour son architecture traditionnelle, ses paysages et la fête du mariage de Galičnik." },
-
-    // Monastères de Macédoine du Nord
-    { n:"Monastère Saint-Jean Bigorski", bg:"Св. Јован Бигорски", cat:"mkmonast", lat:41.6006, lng:20.6139, d:"Près du parc national de Mavrovo : fondé au XIᵉ siècle, c'est l'un des centres spirituels les plus célèbres du pays. Il est réputé pour son exceptionnelle iconostase en bois sculpté." },
-    { n:"Monastère Saint-Naum", bg:"Св. Наум", cat:"mkmonast", lat:40.9114, lng:20.7414, d:"Au bord du lac d'Ohrid : créé au Xe siècle par saint Naum, disciple de Cyrille et Méthode, il est un grand lieu de pèlerinage et l'un des sites les plus visités du pays." },
-    { n:"Monastère d'Osogovo", bg:"Осоговски манастир", cat:"mkmonast", lat:42.1581, lng:22.5614, d:"Près de Kriva Palanka : fondé au XIIᵉ siècle, il est considéré comme l'un des monastères les plus importants de Macédoine du Nord, avec une architecture remarquable et de belles fresques." },
-    { n:"Monastère de Treskavec", bg:"Трескавец", cat:"mkmonast", lat:41.3333, lng:21.5500, d:"Au-dessus de Prilep : perché dans les montagnes, il est célèbre pour son cadre spectaculaire et ses fresques médiévales." },
-    { n:"Monastère de Lesnovo", bg:"Лесново", cat:"mkmonast", lat:42.0200, lng:22.1300, d:"Dans l'est du pays : un chef-d'œuvre de l'architecture serbo-byzantine du XIVᵉ siècle, connu pour ses fresques." },
-    { n:"Monastère de Marko", bg:"Марков манастир", cat:"mkmonast", lat:41.9630, lng:21.4780, d:"Près de Skopje : fondé au XIVᵉ siècle, il conserve des fresques importantes de l'époque médiévale." },
-    { n:"Monastère de Zrze", bg:"Зрзе", cat:"mkmonast", lat:41.4000, lng:21.5200, d:"Près de Prilep : moins connu, mais très important dans l'histoire spirituelle et artistique du pays." },
-
-    // Forteresses de Macédoine du Nord
-    { n:"Forteresse de Kale (Skopje)", bg:"Скопско Кале", cat:"mkfort", lat:42.0000, lng:21.4375, d:"La plus connue du pays, dominant la vieille ville de Skopje. Ses origines remontent à l'Antiquité et elle a été développée au Moyen Âge." },
-    { n:"Forteresse de Samuel (Ohrid)", bg:"Самуилова тврдина", cat:"mkfort", lat:41.1131, lng:20.7950, d:"Probablement la plus spectaculaire. Elle domine entièrement la ville et le lac d'Ohrid. Elle est associée au tsar Samuel de Bulgarie (Xe–XIe siècles)." },
-    { n:"Forteresse de Markovi Kuli (Prilep)", bg:"Маркови Кули", cat:"mkfort", lat:41.3550, lng:21.5730, d:"Impressionnante citadelle médiévale construite sur des formations rocheuses, près de Prilep. Les paysages sont particulièrement beaux." },
-    { n:"Forteresse de Kitino Kale (Kičevo)", bg:"Китино Кале", cat:"mkfort", lat:41.5120, lng:20.9590, d:"Vestiges d'une ancienne fortification dominant la ville de Kičevo." },
-    { n:"Forteresse de Vinica", bg:"Виничка тврдина", cat:"mkfort", lat:41.8800, lng:22.5100, d:"Fortifications anciennes situées au-dessus de Vinica, avec une histoire remontant à l'Antiquité tardive." },
-    { n:"Forteresse de Štip (Isar)", bg:"Штипски Исар", cat:"mkfort", lat:41.7430, lng:22.1990, d:"Située sur une colline dominant Štip, avec des vestiges médiévaux." }
-  ];
+];
 
   let map = null, initedOnce = false;
   const catLayers = {};
@@ -4667,70 +4637,112 @@ const MK_A1={"cats":["Salutations, politesse, expressions essentielles","Présen
   secDay.querySelector('.ctj-prev').addEventListener('click',()=>{ if(readyDay&&curDay>0) showDay(curDay-1,true); });
   secDay.querySelector('.ctj-next').addEventListener('click',()=>{ if(readyDay&&curDay<tales.length-1) showDay(curDay+1,true); });
   secDay.querySelector('.ctj-rand').addEventListener('click',()=>{ if(readyDay) randomDay(true); });
+  
 
   /* ---------------- « Histoire médiévale » ---------------- */
   const histoireData = [
-  {
-    id: "hist-001",
-    t: "1. Le « Charles Martel » bulgare : Khan Tervel",
-    c: "717–718 • Siège de Constantinople",
-    p: [
-      "<b>L'équivalent d'Occident :</b> Charles Martel arrêtant l'invasion omeyyade entre Tours et Poitiers en 732.",
-      "<b>La figure bulgare :</b> Khan Tervel (Terbel).",
-      "<b>L'épopée :</b> En 717-718, Constantinople est assiégée par une immense armée arabe dirigée par le prince omeyyade Maslama. Khan Tervel franchit la Propontide et vient au secours des chrétiens assiégés. Lors d'un choc frontal, les troupes bulgares de Tervel taillent en pièces l'armée arabe, tuant environ 22 000 Sarrasins et forçant les envahisseurs à lever définitivement le siège. Constantinople et la chrétienté célébrèrent Tervel comme leur libérateur."
-    ]
-  },
-  {
-    id: "hist-002",
-    t: "2. Le « Louis VI le Gros » bulgare : Khan Krum",
-    c: "802–815 • La coupe en crâne doré",
-    p: [
-      "<b>L'équivalent d'Occident :</b> Louis VI le Gros, souverain de poigne imposant son autorité aux seigneurs féodaux indisciplinés.",
-      "<b>La figure bulgare :</b> Khan Krum (802–815).",
-      "<b>L'épopée :</b> Violent et impitoyable, Krum brisa l'oligarchie des boyards indisciplinés et dota le pays de lois sévères. En 811, l'empereur byzantin Nicéphore Ier envahit la Bulgarie et pille le palais de Krum. Krum piège l'armée byzantine dans les défilés du Balkan, écrase l'armée impériale et tue Nicéphore. Il fait trancher la tête de l'empereur et dorer son crâne pour en faire une coupe à vin lors des banquets."
-    ]
-  },
-  {
-    id: "hist-003",
-    t: "3. Le « Philippe Auguste » bulgare : Tsar Siméon le Grand",
-    c: "893–927 • L'Âge d'Or Bulgare",
-    p: [
-      "<b>L'équivalent d'Occident :</b> Philippe Auguste, roi bâtisseur et diplomate qui porta la France capétienne à son apogée.",
-      "<b>La figure bulgare :</b> Tsar Siméon Ier le Grand (893–927).",
-      "<b>L'épopée :</b> Élevé à Byzance et formé à l'école de la Magnaure, Siméon lisait Démosthène et Aristote dans le texte. Sous son règne, la Bulgarie connaît son « Siècle d'or ». Il étend son empire de la mer Noire à l'Adriatique, écrase les armées byzantines à Anchialo (917) et se proclame « Empereur des Bulgares et des Byzantins »."
-    ]
-  },
-  {
-    id: "hist-004",
-    t: "4. Le « Saint Louis » bulgare : Tsar Boris Ier",
-    c: "852–889 • Le roi moine",
-    p: [
-      "<b>L'équivalent d'Occident :</b> Saint Louis (Louis IX), monarque pieux, législateur et saint patron de la nation.",
-      "<b>La figure bulgare :</b> Kniaz / Tsar Boris Ier (852–889).",
-      "<b>L'épopée :</b> Boris Ier convertit la Bulgarie au christianisme en 865 et accueille les disciples de saint Cyrille et saint Méthode. Après son abdication pour le monastère, son fils aîné tente de rétablir le paganisme : Boris sort de sa cellule, fait crever les yeux de son fils, installe son cadet Siméon sur le trône et retourne prier. Il est vénéré comme saint souverain."
-    ]
-  },
-  {
-    id: "hist-005",
-    t: "5. La Croisade des Albigeois bulgare : Le Bogomilisme",
-    c: "1211 • Concile du roi Boril",
-    p: [
-      "<b>L'équivalent d'Occident :</b> Le catharisme dans le Languedoc et la croisade des Albigeois.",
-      "<b>Le parallèle bulgare :</b> Le Bogomilisme et le concile de Tarnovo (1211).",
-      "<b>L'épopée :</b> Née au Xe siècle en Bulgarie, la doctrine bogomile opposait le Dieu du bien au Dieu du mal. Elle s'est diffusée en Europe jusqu'à donner naissance au catharisme (les cathares étant appelés « Bougres », c'est-à-dire Bulgares). En 1211, le roi Boril réunit un grand concile à Veliko Tarnovo pour condamner et traquer les Bogomiles."
-    ]
-  },
-  {
-    id: "hist-006",
-    t: "6. La Guerre de Cent Ans & Croisades : Bataille d'Andrinople",
-    c: "1205 • Les Chevaliers Croisés",
-    p: [
-      "<b>Les rivaux charismatiques :</b> L'Empire Byzantin (comme les Anglais pour la France) et les Croisés d'Occident.",
-      "<b>Les capitaines de guerre :</b> Les frères Asen, Peter et le Tsar Kaloyan (équivalents de Bertrand Du Guesclin ou Tancrède).",
-      "<b>L'épopée :</b> À la bataille d'Andrinople (1205), le Tsar Kaloyan piège la chevalerie franque de la IVe Croisade. L'armée croisée est anéantie et l'Empereur Latin Baudouin Ier de Flandre est capturé ; son crâne finira lui aussi enchâssé en coupe d'or."
-    ]
-  }
-];
+    {
+      id: "hist-001",
+      t: "1. Khan Tervel",
+      c: "717–718 • Siège de Constantinople",
+      p: [
+        "<b>Contexte historique :</b> Au début du VIIIe siècle, l'Empire omeyyade est à son apogée stratégique et cherche à porter le coup de grâce à l'Empire byzantin. En 717, le prince omeyyade Maslama déploie une flotte immense et une armée de terre considérable pour faire le siège de Constantinople. L'Empereur Léon III l'Isaurien parvient à repousser plusieurs assauts grâce au feu grégeois, mais la capitale de l'Empire d'Orient étouffe sous un blocus terrestre et maritime particulièrement rigoureux.",
+        "<b>Le personnage :</b> Fils et successeur d'Asparoukh (le fondateur du Premier Empire bulgare en 681), Khan Tervel (700–721) est à la fois un stratège militaire d'exception et un fin diplomate. Il s'était déjà illustré en 705 en prêtant main-forte à l'empereur déchu Justinien II pour lui faire reconquérir son trône à Constantinople, obtenant en échange le titre de « César » (ou Patricien) et l'annexion de territoires stratégiques en Thrace au sud de la Stara Planina.",
+        "<b>La bataille & l'anecdote :</b> Invoqué à la rescousse par la cour byzantine, Tervel mobilise toute la cavalerie bulgare. Franchissant la Propontide, il s'abat par surprise sur les arrières de l'armée musulmane. Lors d'un choc frontal dévastateur, la cavalerie de Tervel taille en pièces l'armée arabe, tuant environ 22 000 Sarrasins. Décimée par l'épée bulgare, affamée par un hiver rigoureux et frappée par des épidémies, l'armée de Maslama est contrainte de lever le siège. Constantinople et toute la chrétienté célébrèrent Tervel comme leur libérateur, le comparant aux plus grands héros romains pour avoir brisé la poussée arabo-musulmane sur le flanc oriental de l'Europe."
+      ]
+    },
+    {
+      id: "hist-002",
+      t: "2. Khan Krum",
+      c: "802–815 • La coupe en crâne doré",
+      p: [
+        "<b>Contexte historique :</b> Au IXe siècle, l'Europe est dominée par l'Empire carolingien de Charlemagne à l'Ouest et l'Empire byzantin à l'Est. Entre les deux, le khanat bulgare est menacé par l'anarchie féodale et la pression des chefs tribaux (les boyards).",
+        "<b>Le personnage :</b> Originaire des Bulgares de Pannonie, Khan Krum (802–815) prend le pouvoir après avoir soumis les restes du Khaganat avare. Brutal et méthodique, Krum dépouille l'aristocratie des boyards de ses prérogatives électives et édicte le premier code de lois écrites du pays, instaurant une discipline draconienne contre la trahison, le vol et la mendicité.",
+        "<b>La bataille des défilés du Balkan (811) :</b> L'empereur byzantin Nicéphore Ier envahit la Bulgarie en 811 et brûle la capitale Pliska. Krum piège l'armée impériale dans les défilés escarpés du Balkan (Varbitsa) en bloquant les issues par de géantes palissades. Se voyant pris dans une cage, Nicéphore s'écrie affolé : <i>« Nous sommes perdus ; il nous faudrait des ailes pour sortir d'ici ! »</i>. Les Bulgares attaquent et Nicéphore Ier est tué au milieu de sa garde.",
+        "<b>L'anecdote du crâne d'or & de l'ingénieur :</b> Krum fait trancher la tête de Nicéphore, la pique sur une lance, puis fait vider et dorer son crâne pour en faire une coupe à vin cérémonielle lors des banquets avec ses boyards. Il engagea aussi Euthyme, un ingénieur arabe déserteur fustigé par Nicéphore pour une histoire de solde, qui enseigna aux Bulgares la fabrication de catapultes et béliers de siège ultra-modernes."
+      ]
+    },
+    {
+      id: "hist-003",
+      t: "3. Tsar Siméon le Grand",
+      c: "893–927 • L'Âge d'Or & Anchialos",
+      p: [
+        "<b>Contexte historique & Personnage :</b> Formé à la prestigieuse université impériale de la Magnaure à Constantinople, Siméon Ier lisait Démosthène et Aristote dans le texte et fut surnommé « Hemi-greco » (le demi-Grec). Sous son règne, la Bulgarie connaît son « Siècle d'or » culturel et territorial depuis la nouvelle capitale Veliki Preslav, et Siméon se fait proclamer <i>Autocrator</i> (Tsar / Empereur des Bulgares et des Byzantins).",
+        "<b>La bataille d'Anchialos (917) :</b> L'armée byzantine du général Léon Phocas enfonce le centre bulgare. Mais accablé de soif, le général byzantin descend de cheval ; sa monture effrayée s'enfuit à travers les rangs, déclenchant la panique chez ses soldats qui le croient mort. Siméon aperçoit le désarroi ennemi, lance sa cavalerie de réserve et anéantit l'armée impériale.",
+        "<b>L'anecdote :</b> Recevant au palais des Blaquernes le Patriarche de Constantinople qui affirmait prier constamment pour sa santé, Siméon lui répliqua sèchement devant la cour : <i>« Si j'ai eu un cheval tué sous moi à la bataille d'Anchialos, c'est sans doute grâce à l'efficacité de tes prières ! »</i>."
+      ]
+    },
+    {
+      id: "hist-004",
+      t: "4. Tsar Boris Ier",
+      c: "852–889 • Le roi moine & le drame familial",
+      p: [
+        "<b>Contexte historique & Personnage :</b> Boris Ier convertit la Bulgarie au christianisme en 865 (baptisé Michel) et accueille les disciples de saint Cyrille et saint Méthode pour promouvoir le slavon. Souverain calculateur, on disait de lui que <i>« son christianisme sentait davantage le steppe que l'Évangile »</i>. Il fait exécuter 52 boyards païens révoltés et leurs familles pour sceller l'unité du pays.",
+        "<b>L'anecdote de la fresque :</b> Hésitant à se convertir, Boris sauta le pas après avoir été glacé d'effroi par une immense fresque du Jugement Dernier peinte par le moine Méthode dans son palais.",
+        "<b>Le drame familial :</b> Après son abdication en 888 pour se faire moine, son fils aîné Vladimir tenta de rétablir le paganisme en buvant dans le crâne évidé d'un ennemi. Le vieux moine Boris sortit de sa cellule, fit arrêter son fils, lui fit crever les yeux, installa son cadet Siméon sur le trône, puis retourna prier dans sa cellule jusqu'à sa mort en 907."
+      ]
+    },
+    {
+      id: "hist-005",
+      t: "5. Le Bogomilisme",
+      c: "1211 • Concile du roi Boril",
+      p: [
+        "<b>Le mouvement & la doctrine :</b> Née au Xe siècle sous l'impulsion du pope Bogomil (« aimé de Dieu »), cette doctrine dualiste rejetait le monde matériel (création de Lucifer), le clergé, la Croix, les taxes et l'autorité des seigneurs féodaux. Mouvement de contestation sociale, elle s'est diffusée en Europe jusqu'à donner naissance au catharisme français (les Cathares étant appelés « Bougres » en référence directe aux Bulgares).",
+        "<b>Le concile de Tarnovo (1211) :</b> Tout comme la monarchie française traqua les Albigeois, le tsar Boril réunit un grand concile ecclésiastique à Veliko Tarnovo en 1211 pour condamner, excommunier et traquer les Bogomiles."
+      ]
+    },
+    {
+      id: "hist-006",
+      t: "6.Croisades : Bataille d'Andrinople",
+      c: "1205 • Tsar Kaloyan & les Croisés",
+      p: [
+        "<b>Les rivaux charismatiques :</b> L'Empire Byzantin et les Chevaliers de la IVe Croisade.",
+        "<b>Les capitaines de guerre :</b> Tsar Kaloyan (« Jean le Bon ») et les frères Asen.",
+        "<b>La bataille d'Andrinople (1205) :</b> Après la prise de Constantinople par les Croisés en 1204, Kaloyan se dresse contre l'Empire Latin. Le 14 avril 1205, attirés dans les marécages par les feintes de cavaliers coumans, les chevaliers francs sont encerclés. Le comte Louis de Blois est tué et l'Empereur Latin Baudouin Ier de Flandre est capturé vivant.",
+        "<b>L'anecdote du crâne d'or :</b> Enfermé dans la citadelle de Tarnovo, Baudouin Ier subit un sort tragique : Kaloyan fit trancher ses membres avant de le jeter dans une fosse, puis fit enchâsser son crâne dans une monture d'or pour servir de coupe à vin. Kaloyan adopta le surnom de <i>Romaioctonos</i> (« le tueur de Grecs »)."
+      ]
+    },
+    {
+      id: "hist-007",
+      t: "7. Khan Asparoukh",
+      c: "681 • Bataille d'Ongal & Fondation",
+      p: [
+        "<b>La figure emblématique :</b> Khan Asparoukh (681–701).",
+        "<b>La bataille d'Ongal (680) :</b> Conduisant son peuple du Danube vers le Sud, Asparoukh se retranche à Ongal face à l'armée de l'empereur byzantin Constantin IV. Quand l'empereur souffrant d'une crise de goutte s'éloigne pour des bains thermaux, la panique gagne les rangs grecs.",
+        "<b>L'anecdote :</b> Asparoukh fait ouvrir les portes du camp fortifié et déchaîne sa cavalerie lourde sur les Byzantins en déroute. En 681, Byzance est contrainte de signer la paix et de payer un tribut annuel, marquant la naissance officielle du Premier Empire bulgare."
+      ]
+    },
+    {
+      id: "hist-008",
+      t: "8. Tsar Samuil",
+      c: "1014 • Le drame des 15 000 Aveugles",
+      p: [
+        "<b>La figure emblématique :</b> Tsar Samuil (997–1014).",
+        "<b>La bataille de Kleidion (1014) :</b> Après 40 ans de guerre totale contre l'empereur byzantin Basile II, l'armée de Samuil est piégée dans les gorges de la montagne Bélacitsa par une manœuvre de contournement nocturne du général Nicéphore Xiphias.",
+        "<b>L'anecdote macabre :</b> Basile II gagna le surnom de <i>Bulgaroctonos</i> (Tueur de Bulgares) en faisant crever les yeux aux 15 000 captifs bulgares, ne laissant qu'un borgne par centaine pour guider leurs camarades. En voyant arriver cette interminable colonne d'aveugles, le Tsar Samuil s'effondra foudroyé par une crise cardiaque et mourut deux jours plus tard."
+      ]
+    },
+    {
+      id: "hist-009",
+      t: "9. Tsar Ivan Asen II",
+      c: "1230 • Bataille de Klokotnitsa",
+      p: [
+        "<b>La figure emblématique :</b> Tsar Ivan Asen II (1218–1241).",
+        "<b>La bataille de Klokotnitsa (1230) :</b> Attaqué par surprise par le despote d'Épire Théodore Comnène qui venait de violer leur traité de paix, Ivan Asen II fait clouer le parchemin du traité trahi au bout d'une lance en guise d'étendard et écrase l'armée ennemie.",
+        "<b>L'anecdote de la magnanimité :</b> Contrairement aux coutumes sanglantes de l'époque, Ivan Asen II fit preuve d'une noblesse d'âme exemplaire en libérant immédiatement tous les soldats capturés sans aucune rançon, incitant de nombreuses cités grecques à lui ouvrir pacifiquement leurs portes."
+      ]
+    },
+    {
+      id: "hist-010",
+      t: "10. La Jacquerie couronnée : Ivaïlo le Porcher",
+      c: "1277–1280 • Le Berger devenu Tsar",
+      p: [
+        "<b>La figure emblématique :</b> Ivaïlo le Porcher (surnommé Lacanas).",
+        "<b>L'épopée de la révolte paysanne :</b> Face aux ravages des bandes mongoles et à l'impuissance de la noblesse, le simple berger Ivaïlo arme les paysans, taille en pièces la Horde d'Or et tue le Tsar Constantin Assen sur le champ de bataille.",
+        "<b>L'anecdote :</b> Ivaïlo marche sur la capitale Veliko Tarnovo. Pour éviter le sac de la ville, la tsarine veuve Marie accepte d'épouser le gardeur de porcs, qui est sacré Tsar dans la cathédrale impériale. C'est le seul cas de l'histoire européenne où une révolte paysanne a porté son chef roturier directement sur le trône impérial."
+      ]
+    }
+  ];
 
   const cardH=document.getElementById('hist-card');
   const selH=document.getElementById('hist-sel');

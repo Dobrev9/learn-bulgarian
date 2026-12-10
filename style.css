@@ -1713,3 +1713,75 @@ button.fp-back:hover{background:var(--indigo);color:#fff;}
   .cal-table tbody th{width:6.2rem;white-space:normal;}
   .cal-table2 tbody th{width:7.5rem;}
 }
+
+/* ================= SECTION « LEÇONS » =================
+   À ajouter à la fin de style.css.
+   Réutilise les classes .cdj-* (carte, sélecteur, barre) déjà présentes. */
+
+/* Barre du bas : les titres longs ne doivent pas élargir les boutons */
+#sec-lecons .cdj-bar{ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+#sec-lecons .cdj-bar .cdj-btn{ min-width:0; overflow:hidden; }
+#sec-lecons .cdj-bar .cdj-btn small{ display:block; max-width:100%; }
+
+#sec-lecons .lc-card{ padding-left:1.1rem; padding-right:1.1rem; }
+#sec-lecons .lc-body{
+  font-family:'PT Serif',Georgia,serif;
+  font-size:var(--lc-fs,1.02rem);
+  line-height:1.7;
+  color:var(--text4);
+  max-width:46rem;
+  margin:0 auto;
+  overflow-wrap:break-word;
+}
+#sec-lecons .lc-body p{ margin:0 0 .8rem; text-align:left; }
+#sec-lecons .lc-body h3{
+  font-family:'PT Serif',Georgia,serif;
+  font-size:1.2em;
+  line-height:1.25;
+  color:#0E2563;
+  margin:1.8rem 0 .7rem;
+  padding-bottom:.35rem;
+  border-bottom:2px solid #B7852A;
+}
+#sec-lecons .lc-body h3:first-child{ margin-top:0; }
+:root[data-theme="dark"] #sec-lecons .lc-body h3{ color:#9DB5F5; }
+#sec-lecons .lc-body ul,
+#sec-lecons .lc-body ol{ margin:.2rem 0 .9rem; padding-left:1.4rem; }
+#sec-lecons .lc-body li{ margin:.25rem 0; }
+#sec-lecons .lc-body li > p{ margin:.2rem 0; }
+#sec-lecons .lc-body li > ul{ margin-top:.3rem; }
+#sec-lecons .lc-body strong{ color:var(--madder-dark,#A11E16); }
+:root[data-theme="dark"] #sec-lecons .lc-body strong{ color:#F0B8B3; }
+
+/* Tableaux */
+#sec-lecons .lc-body .tbl-scroll{ margin:.8rem 0 1.1rem; }
+#sec-lecons .lc-body .gtable{ font-size:.92em; line-height:1.45; margin:0; }
+#sec-lecons .lc-body .gtable th{ white-space:nowrap; }
+
+/* Corrigés repliables */
+#sec-lecons .lc-key{
+  margin:1rem 0 .4rem;
+  border:1px solid var(--linen-dark);
+  border-left:4px solid #17388C;
+  border-radius:4px;
+  background:var(--paper,var(--card));
+}
+#sec-lecons .lc-key > summary{
+  cursor:pointer;
+  padding:.65rem .9rem;
+  font-family:'PT Sans',Arial,sans-serif;
+  font-weight:700;
+  color:#17388C;
+  list-style:none;
+}
+#sec-lecons .lc-key > summary::-webkit-details-marker{ display:none; }
+#sec-lecons .lc-key > summary::before{ content:"▸ "; }
+#sec-lecons .lc-key[open] > summary::before{ content:"▾ "; }
+#sec-lecons .lc-key > summary:focus-visible{ outline:2px solid #B7852A; outline-offset:2px; }
+#sec-lecons .lc-key > .lc-key-body{ padding:0 .9rem .5rem; }
+:root[data-theme="dark"] #sec-lecons .lc-key > summary{ color:#9DB5F5; }
+
+@media (max-width:560px){
+  #sec-lecons .lc-card{ padding-left:.85rem; padding-right:.85rem; }
+  #sec-lecons .lc-body{ font-size:var(--lc-fs,1rem); }
+}

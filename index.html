@@ -55,6 +55,7 @@
 <button data-target="flashcards">Flashcards</button>
 <button data-target="quiz">Quiz</button>
 <button data-target="culture">Culture : cartes &amp; quiz</button>
+<button data-target="lecons">Leçons</button>            <!-- ← NOUVEAU -->
 <button data-target="stories">Histoires A1</button>
 <button data-target="progress">Progression</button>
 </div>
@@ -2773,6 +2774,44 @@ Notre Père, qui es aux cieux, que ton nom soit sanctifié, que ton règne vienn
 <div class="progress-label" id="cu-progress"></div>
 </div>
 <div class="quiz-box" id="cu-quiz-box" style="display:none;"></div>
+</section>
+<!-- LEÇONS (manuel) : une leçon à la fois -->
+<section id="sec-lecons">
+  <h2>Entraînement : Leçons</h2>
+  <p class="lead">Les 35 leçons du manuel, une à la fois : dialogue, notes grammaticales, note culturelle et exercices. Choisissez une leçon dans la liste, puis avancez ou reculez de leçon en leçon.</p>
+
+  <!-- Sélecteur -->
+  <div class="cdj-pick cdj-pick-1">
+    <label class="cdj-sel">
+      <span>Leçon</span>
+      <select aria-label="Choisir une leçon" id="lc-sel"></select>
+    </label>
+  </div>
+
+  <!-- Leçon affichée -->
+  <article aria-live="polite" class="cdj-card lc-card" id="lc-card">
+    <div class="cdj-loading">Chargement…</div>
+  </article>
+
+  <!-- Taille du texte -->
+  <div aria-label="Taille du texte" class="cdj-tools">
+    <span>Taille du texte</span>
+    <button aria-label="Réduire la taille du texte" class="lc-fs-down" type="button">A−</button>
+    <button aria-label="Agrandir la taille du texte" class="lc-fs-up" type="button">A+</button>
+  </div>
+
+  <!-- Barre inférieure -->
+  <div class="cdj-sticky">
+    <div class="cdj-bar">
+      <button aria-label="Leçon précédente" class="cdj-btn lc-prev" type="button">
+        <span class="cdj-t">← Précédente</span><small></small>
+      </button>
+      <button aria-label="Revenir au choix de la leçon" class="cdj-btn cdj-rand lc-pick" type="button">☰ Choisir</button>
+      <button aria-label="Leçon suivante" class="cdj-btn lc-next" type="button">
+        <span class="cdj-t">Suivante →</span><small></small>
+      </button>
+    </div>
+  </div>
 </section>
 <!-- STORIES -->
 <section id="sec-stories">

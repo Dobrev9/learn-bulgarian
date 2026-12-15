@@ -1785,3 +1785,51 @@ button.fp-back:hover{background:var(--indigo);color:#fff;}
   #sec-lecons .lc-card{ padding-left:.85rem; padding-right:.85rem; }
   #sec-lecons .lc-body{ font-size:var(--lc-fs,1rem); }
 }
+
+/* Menus déroulants de thèmes (même style que #lc-sel) */
+.chips > .cdj-pick{ width:100%; }
+.cu-toc-sel{ margin:0 0 1.6rem; }
+.chips:has(> .cdj-pick){ display:block; }
+
+/* Contour vert foncé pour les menus de thèmes (vocabulaire, flashcards, quiz, cuisine) */
+.chips .cdj-sel select,
+.cu-toc-sel .cdj-sel select{
+  border-color:var(--sage);          /* vert foncé (mode clair) */
+}
+:root[data-theme="dark"] .chips .cdj-sel select,
+:root[data-theme="dark"] .cu-toc-sel .cdj-sel select{
+  border-color:var(--sage);          /* vert clair en mode sombre, pour rester visible */
+}
+.chips .cdj-sel select:focus-visible,
+.cu-toc-sel .cdj-sel select:focus-visible{
+  outline-color:var(--sage);
+}
+:root[data-theme="dark"] .chips .cdj-sel select:focus-visible,
+:root[data-theme="dark"] .cu-toc-sel .cdj-sel select:focus-visible{
+  outline-color:var(--sage);
+}
+
+/* ===== Conjugaison : exercices perfectif vs imperfectif ===== */
+.asp-lead{ margin:.2rem 0 1rem; }
+.asp-recap p{ margin:.4rem 0; }
+.asp-item{ padding:.55rem 0; border-top:1px solid var(--linen-dark); }
+.asp-item:first-of-type{ border-top:none; }
+.asp-sent{ font-family:'PT Serif', Georgia, serif; font-size:1.15rem; line-height:2.4; }
+.asp-n{ font-family:'PT Sans', Arial, sans-serif; font-size:.85rem; color:var(--muted2); margin-right:.25rem; }
+.asp-slot{ display:inline-flex; flex-wrap:wrap; gap:.3rem; vertical-align:middle; margin:0 .2rem; }
+.asp-opt{
+  font-family:'PT Serif', Georgia, serif; font-size:1rem; line-height:1.3;
+  padding:.2rem .7rem; border:1.5px solid var(--linen-dark); border-radius:14px;
+  background:var(--paper); color:var(--indigo); cursor:pointer;
+}
+.asp-opt:hover{ border-color:var(--sage); }
+.asp-opt:focus-visible{ outline:2px solid #B7852A; outline-offset:2px; }
+.asp-opt.sel{ border-color:var(--indigo); background:var(--linen); font-weight:700; }
+.asp-opt.correct{ background:var(--ok-bg); border-color:var(--ok); font-weight:700; }
+.asp-opt.incorrect{ background:var(--bad-bg); border-color:var(--bad); text-decoration:line-through; }
+.asp-opt.solution:not(.correct){ border-color:var(--ok); border-style:dashed; }
+.asp-opt:disabled{ cursor:default; }
+.asp-item .cj-fb{ margin-top:.3rem; }
+.asp-item .cj-fb .ans small{ font-family:'PT Sans', Arial, sans-serif; font-size:.8rem; color:var(--muted2); }
+.asp-actions{ margin:1rem 0 1.5rem; }
+.asp-count{ font-size:.9rem; color:var(--muted2); }
